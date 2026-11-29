@@ -1,0 +1,44 @@
+/* Único lugar donde viven los colores y la tipografía. PROVISIONAL: validar con el socio. */
+:root {
+  /* Color */
+  --night: #0b1530;
+  --night-2: #1b2a5c;
+  --dawn: #f2a43a;
+  --sunrise: #e8744f;
+  --ink: #101828;
+  --paper: #fbf6ee;
+  --signal: #4fc3d9;
+
+  /* ===== TRAZO (colores de su logo: teal, navy, ámbar) ===== */
+  --trazo-teal: #19b5a5;
+  --trazo-navy: #0f1b2d;
+  --trazo-amber: #f5a623;
+
+  /* ===== Kanguro Labs · "Outback Voltage" (PROVISIONAL, validar con el socio) ===== */
+  --void: #0c0a09;
+  --earth: #1c1512;
+  --outback: #ff5a1f;
+  --ochre: #f2a43a;
+  --bone: #f3ede2;
+  --volt: #d4ff3a;
+  --dust: #8a7f76;
+
+  /* Tipografía (TODO: definitiva) */
+  --font-display: 'Fraunces', Georgia, serif; /* mundo TRAZO */
+  --font-brand: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif; /* Kanguro */
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Movimiento: el "salto" */
+  --ease-jump: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Espacio */
+  --gutter: 16px;
+  --maxw: 1120px;
+  --radius: 16px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
