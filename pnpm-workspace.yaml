@@ -1,0 +1,7 @@
+# Aceptado y documentado: react-helmet-async@1.x (dependencia de vite-react-ssg) declara
+# peer hasta React 18; solo se usa su HelmetProvider y funciona con React 19.
+# Revisar cuando vite-react-ssg actualice esa dependencia.
+peerDependencyRules:
+  allowedVersions:
+    react-helmet-async>react: '19'
+    react-helmet-async>react-dom: '19'
