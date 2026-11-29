@@ -1,0 +1,65 @@
+/* Sección "La propuesta": encabezado corto + pestañas (Go-to-market, Piloto, Qué construimos). Solo tokens. */
+.section.status { background: var(--night); }
+.status__lead { max-width: 62ch; opacity: 0.9; margin: 0 0 28px; }
+
+/* ===== Pestañas ===== */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 999px; background: rgb(255 255 255 / 0.07); width: fit-content; max-width: 100%; }
+.tabs button { padding: 10px 20px; border: 0; border-radius: 999px; background: transparent; color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; transition: background 0.3s, color 0.3s; }
+.tabs button:hover { background: rgb(255 255 255 / 0.1); }
+.tabs button[aria-selected='true'] { background: var(--trazo-amber); color: var(--trazo-navy); }
+.panel { margin-top: 20px; padding: clamp(20px, 3vw, 32px); border-radius: 22px; background: rgb(255 255 255 / 0.05); border: 1px solid color-mix(in srgb, var(--paper) 14%, transparent); animation: panel-in 0.5s ease both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes item-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+.panel__lead { margin: 0 0 20px; max-width: 64ch; opacity: 0.92; }
+.panel__note { margin: 16px 0 0; font-size: 0.88rem; opacity: 0.75; }
+
+/* ===== Qué construimos ===== */
+.deliv { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.deliv li { display: flex; gap: 14px; padding: 14px 16px; border-radius: 14px; background: rgb(255 255 255 / 0.06); animation: item-in 0.5s var(--ease-jump) both; animation-delay: calc(var(--i) * 55ms); }
+.deliv__n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--trazo-teal); color: #fff; font-weight: 700; }
+.deliv strong { display: block; }
+.deliv li div span { font-size: 0.88rem; opacity: 0.8; }
+
+/* ===== Piloto ===== */
+.pilot { display: grid; gap: 16px; }
+.pilot__rail { height: 4px; border-radius: 4px; background: rgb(255 255 255 / 0.14); margin: 0 16.6%; }
+.pilot__rail span { display: block; height: 100%; border-radius: 4px; background: var(--trazo-teal); transition: width 0.7s var(--ease-jump); }
+.pilot ol { list-style: none; margin: -22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pilot ol button { width: 100%; display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--paper); font: inherit; cursor: pointer; }
+.pilot__dot { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--night-2); border: 3px solid rgb(255 255 255 / 0.25); font-weight: 700; transition: background 0.4s, border-color 0.4s, transform 0.4s var(--ease-jump); }
+.pilot ol button.is-on .pilot__dot { background: var(--trazo-teal); border-color: #fff; }
+.pilot ol button[aria-pressed='true'] .pilot__dot { transform: scale(1.2); background: var(--trazo-amber); color: var(--trazo-navy); }
+.pilot__detail { margin: 0; padding: 14px 18px; border-radius: 14px; background: color-mix(in srgb, var(--trazo-teal) 18%, transparent); border: 1px solid color-mix(in srgb, var(--trazo-teal) 50%, transparent); animation: panel-in 0.4s ease both; }
+
+/* ===== Go-to-market ===== */
+.gtm { display: grid; gap: 28px; }
+@media (min-width: 960px) { .gtm { grid-template-columns: 1.15fr 0.85fr; align-items: start; gap: 40px; } }
+.gtm__text h4 { margin: 22px 0 8px; font-family: var(--font-display); font-size: 1.25rem; color: var(--trazo-amber); }
+.gtm__text .panel__lead + h4 { margin-top: 4px; }
+.gtm__text p { margin: 0 0 12px; opacity: 0.92; }
+.ticks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.ticks li { position: relative; padding-left: 28px; }
+.ticks li::before { content: '✓'; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--trazo-teal); color: #fff; font-size: 0.7rem; font-weight: 700; }
+
+/* ===== Red de pasajeros (simulación) ===== */
+.net__stage { position: relative; height: 120px; overflow: hidden; border-radius: 14px; background: rgb(255 255 255 / 0.05); }
+.net__road { position: absolute; left: 0; right: 0; top: 78px; height: 4px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.4) 0 14px, transparent 14px 28px); }
+.net__cluster { position: absolute; top: 14px; left: -40%; display: grid; justify-items: center; gap: 4px; animation: net-move 8s linear infinite; }
+@keyframes net-move { to { left: 105%; } }
+.net__label { white-space: nowrap; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--trazo-amber) 40%, transparent); }
+.net--bus .net__label { background: color-mix(in srgb, var(--trazo-teal) 55%, transparent); }
+.net__bus { font-size: 1.8rem; line-height: 1; opacity: 0; transform: scale(0.4); transition: opacity 0.4s, transform 0.5s var(--ease-jump); height: 0; }
+.net--bus .net__bus { opacity: 1; transform: none; height: auto; }
+.net__dots { display: flex; padding: 4px 0; }
+.net__dots i { width: 14px; height: 14px; margin-left: -4px; border-radius: 50%; background: var(--trazo-amber); border: 2px solid var(--night); animation: item-in 0.4s var(--ease-jump) both; animation-delay: calc(var(--i) * 40ms); transition: background 0.4s; }
+.net--bus .net__dots i { background: var(--trazo-teal); }
+.net__ctrl { font-size: 0.9rem; }
+#net-users { width: 100%; accent-color: var(--trazo-amber); }
+.net__meter { height: 8px; border-radius: 8px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
+.net__meter span { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--trazo-amber), var(--trazo-teal)); transition: width 0.5s var(--ease-jump); }
+
+@media (prefers-reduced-motion: reduce) {
+  .deliv li, .panel, .pilot__detail, .net__dots i { animation: none; }
+  .net__cluster { animation: none; left: 35%; }
+  .pilot__rail span, .pilot__dot, .net__bus, .net__meter span, .tabs button { transition: none; }
+}
