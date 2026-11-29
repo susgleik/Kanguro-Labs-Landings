@@ -1,0 +1,197 @@
+/* Mundo TRAZO: video/escenas, revelación del logo, mockup pegajoso. Solo tokens. */
+
+/* ===== Hero con video ===== */
+.hero--video { background: var(--trazo-navy); }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(11 21 48 / 0.88) 0%, rgb(11 21 48 / 0.55) 55%, rgb(11 21 48 / 0.2) 100%), linear-gradient(to top, var(--night) 0%, transparent 35%); }
+.hero--video h1 { max-width: 10ch; }
+.hero__note { margin: 20px 0 0; font-size: 0.75rem; opacity: 0.6; }
+.hero__scroll { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--paper) 40%, transparent); border-radius: 50%; text-decoration: none; animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+/* ===== Escenas del problema ===== */
+.scene-card { border-radius: var(--radius); overflow: hidden; background: color-mix(in srgb, var(--paper) 8%, transparent); border: 1px solid color-mix(in srgb, var(--paper) 16%, transparent); }
+.scene-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.6s ease; }
+.scene-card:hover img { transform: scale(1.04); }
+.scene-card { overflow: hidden; }
+.scene-card__body { padding: 20px 22px 24px; }
+.scene-card__body p { margin: 0; opacity: 0.85; }
+
+/* ===== Reveal ===== */
+.reveal { text-align: center; }
+.reveal__inner { display: grid; justify-items: center; gap: 12px; }
+.reveal__inner h2 { max-width: 18ch; margin-top: 24px; }
+.reveal__inner p { max-width: 48ch; opacity: 0.9; }
+.trazomark { max-width: 100%; height: auto; }
+.trazomark__path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trazo-draw 1.4s ease-out 0.2s forwards; }
+@keyframes trazo-draw { to { stroke-dashoffset: 0; } }
+
+/* ===== Transición Reveal -> Features (opción E): ruta + punto ámbar del logo ===== */
+:root { --join: 72px; } /* mitad del largo del conector que cruza la frontera */
+main { overflow-x: clip; }
+/* Capas: velo del horizonte (0) < contenido de Reveal (1) < conector y punto (3) < contenido de Features (4) */
+.section.reveal .reveal__inner { position: relative; z-index: 1; }
+.section.features .container { position: relative; z-index: 4; }
+.section.reveal { padding-bottom: calc(var(--join) + 16px); }
+.sundivider { position: relative; height: 0; pointer-events: none; --horizon: color-mix(in srgb, var(--ochre) 30%, var(--paper)); }
+/* Horizonte: la noche se funde en el color cálido de Features, sin corte duro */
+.sundivider__horizon {
+  --b: calc(var(--join) + 110px); /* distancia desde el borde superior del velo hasta la frontera */
+  z-index: 0;
+  position: absolute; left: 0; right: 0; top: calc(var(--b) * -1);
+  height: calc(var(--b) + 340px);
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    color-mix(in srgb, var(--sunrise) 10%, transparent) calc(var(--b) * 0.3),
+    color-mix(in srgb, var(--sunrise) 26%, transparent) calc(var(--b) * 0.55),
+    color-mix(in srgb, var(--horizon) 62%, transparent) calc(var(--b) * 0.8),
+    var(--horizon) var(--b),
+    transparent 100%
+  );
+}
+/* Conector teal (el "trazo") que cruza la frontera */
+.sundivider__line {
+  position: absolute; z-index: 3; left: 50%; top: calc(var(--join) * -1);
+  width: 3px; height: calc(var(--join) * 2); margin-left: -1.5px; border-radius: 3px;
+  background: linear-gradient(to bottom, transparent 0, var(--trazo-teal) 24%, var(--trazo-teal) 100%);
+  transform-origin: top;
+}
+/* Destello que recorre el conector */
+.sundivider__light {
+  position: absolute; z-index: 3; left: 50%; top: 0; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
+  background: #e9fffb; box-shadow: 0 0 12px 4px var(--trazo-teal); opacity: 0;
+  animation: join-travel 3.8s ease-in-out infinite;
+}
+@keyframes join-travel {
+  0% { opacity: 0; transform: translateY(calc(var(--join) * -1)); }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(calc(var(--join) - 9px)); }
+}
+/* Punto ámbar del logo de TRAZO, en la frontera */
+.sundivider__dot {
+  position: absolute; z-index: 3; left: 50%; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: var(--trazo-amber); border: 3px solid #fff3cf;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--trazo-amber) 55%, transparent), 0 0 34px 10px color-mix(in srgb, var(--ochre) 55%, transparent);
+  animation: join-pulse 4.5s ease-in-out infinite;
+}
+@keyframes join-pulse { 50% { box-shadow: 0 0 0 14px transparent, 0 0 46px 16px color-mix(in srgb, var(--ochre) 60%, transparent); } }
+/* ===== Features: ruta que sale del sol y se bifurca en los 3 aportes ===== */
+.section.features {
+  position: relative;
+  padding-top: calc(var(--join) + 28px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+  /* arriba: tono cálido del amanecer; abajo: vuelve a calentarse para fundirse con la foto de Dawn */
+  background:
+    linear-gradient(to top, var(--edge) 0, transparent 220px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ochre) 30%, var(--paper)) 0, var(--paper) 380px);
+}
+.features__head { text-align: center; }
+.features__caption { text-align: center; font-size: 0.75rem; opacity: 0.6; margin: 6px 0 0; }
+
+.route { --line: 3px; --line-color: var(--trazo-teal); }
+.route__trunk { display: none; }
+.route__steps { display: grid; gap: 40px; position: relative; padding-left: 36px; }
+/* mobile: línea vertical a la izquierda */
+.route__steps::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: var(--line); border-radius: 3px; background: var(--line-color); transform: scaleY(0); transform-origin: top; transition: transform 1s ease 0.2s; }
+.features--seen .route__steps::before { transform: scaleY(1); }
+
+.step { position: relative; }
+.step__node { position: absolute; left: -36px; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--trazo-navy); border: 4px solid var(--trazo-amber); transform: scale(0); transition: transform 0.5s var(--ease-jump); transition-delay: calc(0.5s + var(--k) * 0.2s); }
+.features--seen .step__node { transform: scale(1); }
+.step__tag { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sunrise); font-weight: 600; margin: 0 0 8px; }
+.step h3 { font-size: 1.4rem; margin-bottom: 6px; }
+.step__text { margin: 0 0 20px; max-width: 42ch; }
+.step__phone { display: grid; justify-items: start; }
+.step__phone .phone { width: 220px; aspect-ratio: 9 / 15.5; }
+
+@media (min-width: 900px) {
+  /* tronco vertical (en flujo) desde el titular hasta el riel */
+  .route__trunk { display: block; width: var(--line); height: 56px; margin: 8px auto 0; border-radius: 3px; background: var(--line-color); transform: scaleY(0); transform-origin: top; transition: transform 0.5s ease 0.1s; }
+  .features--seen .route__trunk { transform: scaleY(1); }
+
+  .route__steps { grid-template-columns: repeat(3, 1fr); gap: 0 32px; padding-left: 0; padding-top: 48px; }
+  /* riel horizontal entre los centros de la 1.ª y la 3.ª columna */
+  .route__steps::before { left: calc((100% - 64px) / 6); right: calc((100% - 64px) / 6); top: 0; bottom: auto; width: auto; height: var(--line); transform: scaleX(0); transform-origin: center; transition: transform 0.7s ease 0.6s; }
+  .features--seen .route__steps::before { transform: scaleX(1); }
+
+  /* Subgrid: las 4 filas (etiqueta, título, texto, teléfono) se alinean entre columnas, así los 3 teléfonos quedan a la misma altura aunque el texto ocupe distinto número de líneas */
+  .step { text-align: center; padding-top: 36px; display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
+  @supports not (grid-template-rows: subgrid) { .step { display: block; } .step__text { min-height: 7.5em; } }
+  .step::before { content: ''; position: absolute; left: 50%; top: -48px; width: var(--line); height: 50px; margin-left: calc(var(--line) / -2); background: var(--line-color); transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease 1.3s; }
+  .features--seen .step::before { transform: scaleY(1); }
+  .step__node { left: 50%; top: 0; margin-left: -9.5px; transition-delay: calc(1.6s + var(--k) * 0.15s); }
+  .step__text { margin-inline: auto; }
+  .step__phone { justify-items: center; }
+  .step h3 { margin-top: 18px; }
+}
+
+/* ===== Animaciones de cada pantalla (solo con .phone--live) ===== */
+.phone__bar span { transition: width 1.2s ease; }
+.phone__map { width: 100%; height: auto; margin: 8px 0 0; }
+.phone__route { stroke-width: 4; stroke-linecap: round; }
+.phone__route--bad { stroke: var(--sunrise); stroke-dasharray: 5 7; opacity: 0.8; }
+.phone__route--alt { stroke: var(--trazo-teal); stroke-dasharray: 1; stroke-dashoffset: 0; }
+.phone__stop { fill: var(--paper); }
+.phone__stop--end { fill: var(--trazo-amber); }
+.phone--live .phone__route--alt { animation: altdraw 4s ease-in-out infinite; }
+.phone--live .phone__x { animation: xpulse 1.6s ease-in-out infinite; transform-origin: 100px 30px; }
+.phone--live .phone__big--warn { animation: warn 1.8s ease-in-out infinite; }
+.phone--live .phone__btn { animation: ring 1.8s ease-out infinite; }
+@keyframes altdraw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes xpulse { 50% { transform: scale(1.25); } }
+@keyframes warn { 50% { color: var(--trazo-amber); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--trazo-amber) 65%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+
+/* ===== Amanecer ===== */
+:root { --edge: color-mix(in srgb, var(--ochre) 20%, var(--paper)); } /* color de la frontera Features -> Dawn */
+/* Alto proporcional al video (16:9) para que no se vea recortado; --fade = alto del degradado final hacia Solución */
+.dawn { --t: 1; --fade: clamp(120px, 22vw, 260px); position: relative; height: clamp(520px, 56.25vw, 92svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--sunrise); }
+/* J5: la foto entra fría y tenue (madrugada) y se calienta a su luz dorada con el scroll (--t: 0 -> 1) */
+.dawn__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: brightness(calc(0.45 + 0.55 * var(--t))) saturate(calc(0.55 + 0.45 * var(--t))) hue-rotate(calc(-18deg * (1 - var(--t)))); }
+/* Sombra solo detrás del texto (abajo-izquierda); el borde inferior se funde con Solución con ::after */
+.dawn__shade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 18% 78%, rgb(11 21 48 / 0.72), transparent 70%); }
+.dawn::after { content: ''; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: var(--fade); pointer-events: none; background: linear-gradient(to top, var(--paper) 0, color-mix(in srgb, var(--paper) 78%, transparent) 25%, color-mix(in srgb, var(--paper) 32%, transparent) 60%, transparent 100%); }
+/* Velo: la sección clara se funde con el cielo de la foto, sin corte */
+.dawn::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: min(300px, 55%); pointer-events: none; background: linear-gradient(to bottom, var(--edge) 0, color-mix(in srgb, var(--edge) 70%, transparent) 30%, color-mix(in srgb, var(--edge) 28%, transparent) 62%, transparent 100%); }
+/* `.dawn .dawn__content` (2 clases) para ganarle a `.container { padding: 0 var(--gutter) }` de global.css */
+.dawn .dawn__content { position: relative; z-index: 2; padding-bottom: calc(var(--fade) + 12px); }
+.dawn__content p { font-size: 1.2rem; max-width: 40ch; opacity: 0.9; }
+
+/* D1: notificación de TRAZO que cuenta hasta "Llegó" cuando el bus llega (simulación) */
+.dawn-eta { position: absolute; z-index: 3; top: clamp(20px, 4vw, 48px); right: max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))); display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 18px; background: rgb(251 246 238 / 0.92); color: var(--ink); box-shadow: 0 12px 40px rgb(0 0 0 / 0.35); transition: background 0.4s, color 0.4s, transform 0.5s var(--ease-jump); }
+.dawn-eta__dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--trazo-amber); box-shadow: 0 0 0 0 color-mix(in srgb, var(--trazo-amber) 60%, transparent); animation: eta-ping 1.5s ease-out infinite; }
+@keyframes eta-ping { to { box-shadow: 0 0 0 12px transparent; } }
+.dawn-eta__label { margin: 0; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--trazo-teal); }
+.dawn-eta__big { margin: 0; font-family: var(--font-brand); font-weight: 800; font-size: 1.8rem; line-height: 1; }
+.dawn-eta__note { margin: 4px 0 0; font-size: 0.68rem; opacity: 0.6; }
+.dawn-eta--now { background: var(--trazo-teal); color: #fff; transform: scale(1.06); }
+.dawn-eta--now .dawn-eta__label { color: #d9fff9; }
+.dawn-eta--now .dawn-eta__dot { background: #fff; animation: none; }
+
+/* ===== Pie de página ===== */
+/* `.footer .x` (2 clases) para ganarle a `.container { padding: 0 var(--gutter) }` de global.css */
+.footer .footer__grid { display: grid; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid color-mix(in srgb, var(--paper) 14%, transparent); }
+.footer .footer__bottom { padding-top: 20px; }
+@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1.4fr; gap: 48px; } }
+.footer h4 { margin: 0 0 12px; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--trazo-amber); }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer a { text-decoration: none; opacity: 0.85; }
+.footer a:hover { opacity: 1; text-decoration: underline; }
+.footer__grid p { margin: 12px 0 0; opacity: 0.8; max-width: 44ch; }
+.footer__grid h4 + p { margin-top: 0; }
+.footer__bottom { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; font-size: 0.8rem; opacity: 0.8; }
+.footer__bottom p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll { animation: none; }
+  .trazomark__path { stroke-dashoffset: 0; animation: none; }
+  .scene-card img { transition: none; }
+  .route__trunk, .route__steps::before, .step::before { transform: none !important; transition: none !important; }
+  .step__node { transform: scale(1) !important; transition: none !important; }
+  .sundivider__dot, .dawn-eta__dot { animation: none; }
+  .dawn-eta { transition: none; }
+  .sundivider__light { display: none; }
+  .phone--live .phone__route--alt, .phone--live .phone__x, .phone--live .phone__big--warn, .phone--live .phone__btn { animation: none; }
+}
