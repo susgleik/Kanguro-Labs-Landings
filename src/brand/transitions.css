@@ -1,0 +1,54 @@
+/* Comparador de transiciones (dev). Solo tokens. */
+.tr { background: #1a1612; min-height: 100vh; padding: 40px 0 80px; }
+.tr h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.tr header p { opacity: 0.75; max-width: 60ch; }
+.tr__grid { display: grid; gap: 40px; margin-top: 32px; }
+@media (min-width: 1000px) { .tr__grid { grid-template-columns: 1fr 1fr; } }
+
+.demo { margin: 0; }
+.demo figcaption { display: grid; gap: 4px; padding: 14px 4px 0; }
+.demo figcaption span { opacity: 0.75; font-size: 0.9rem; }
+.demo__stage {
+  --h: color-mix(in srgb, var(--ochre) 30%, var(--paper));
+  position: relative; height: 520px; border-radius: 16px; overflow: hidden; isolation: isolate;
+  /* mitad noche (fondo de Reveal al final del scroll) + mitad día (Features), con corte en 50% */
+  background: linear-gradient(to bottom, #5b4350 0%, #b2704b 50%, var(--h) 50%, var(--paper) 85%);
+}
+/* El texto va por encima del velo de la transición */
+.demo__top { position: relative; z-index: 2; height: 50%; display: grid; justify-items: center; align-content: start; gap: 14px; padding: 36px 20px 0; text-align: center; }
+.demo__top h3 { font-size: 1.5rem; max-width: 20ch; }
+.demo__bottom { position: relative; z-index: 2; height: 50%; padding: 70px 20px 0; text-align: center; color: var(--ink); }
+.demo__bottom h3 { font-size: 1.5rem; }
+.demo__eyebrow { color: color-mix(in srgb, var(--outback) 68%, var(--ink)); margin: 0 0 6px; }
+
+/* Capa de la transición, centrada en la frontera (y = 50%) */
+.v { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* Velo de degradado común: noche → color cálido de Features, sin corte */
+.v::before { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 150px); height: 300px; z-index: 0; background: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--sunrise) 14%, transparent) 45px, color-mix(in srgb, var(--sunrise) 28%, transparent) 85px, color-mix(in srgb, var(--h) 70%, transparent) 120px, var(--h) 150px, transparent 300px); }
+
+/* A · línea de horizonte */
+.v-a i { position: absolute; left: 8%; right: 8%; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ochre) 85%, #fff) 30%, #fff3cf 50%, color-mix(in srgb, var(--ochre) 85%, #fff) 70%, transparent); box-shadow: 0 0 18px 3px color-mix(in srgb, var(--ochre) 55%, transparent); background-size: 200% 100%; animation: sweep 6s ease-in-out infinite; }
+@keyframes sweep { 0%, 100% { background-position: 0 0; opacity: 0.75; } 50% { background-position: 100% 0; opacity: 1; } }
+
+/* B · medio sol pequeño */
+.v-b i { position: absolute; left: 50%; top: 50%; width: 120px; height: 60px; margin-left: -60px; margin-top: -60px; border-radius: 120px 120px 0 0; background: radial-gradient(circle at 50% 100%, #fff3cf 0%, var(--ochre) 45%, var(--sunrise) 100%); box-shadow: 0 0 40px 10px color-mix(in srgb, var(--ochre) 40%, transparent); animation: rise 2.4s ease-out both, breathe 7s ease-in-out 2.4s infinite; transform-origin: 50% 100%; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes breathe { 50% { transform: scale(1.04); opacity: 0.92; } }
+
+/* C · ruta con luz viajera */
+/* conector corto entre el texto de Reveal y el titular de Features (la ruta real sigue debajo del titular) */
+.v-c i, .v-e i { position: absolute; left: 50%; top: 35%; height: 27%; width: 3px; margin-left: -1.5px; border-radius: 3px; background: var(--trazo-teal); opacity: 0.9; }
+.v-c b, .v-e b { position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #e9fffb; box-shadow: 0 0 12px 4px var(--trazo-teal); top: 35%; animation: travel 3.6s ease-in-out infinite; }
+@keyframes travel { 0% { top: 35%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(62% - 9px); opacity: 0; } }
+
+/* D · luz de borde */
+.v-d::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 170px; margin-top: -85px; z-index: 1; background: radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in srgb, var(--ochre) 62%, transparent), transparent 72%); filter: blur(6px); animation: glow 8s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: 0.6; transform: scaleX(0.92); } }
+
+/* E · punto ámbar del logo sobre la ruta */
+.v-e u { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--trazo-amber); border: 3px solid #fff3cf; z-index: 3; box-shadow: 0 0 0 0 color-mix(in srgb, var(--trazo-amber) 55%, transparent), 0 0 34px 10px color-mix(in srgb, var(--ochre) 55%, transparent); animation: dot-pulse 4.5s ease-in-out infinite; }
+@keyframes dot-pulse { 50% { box-shadow: 0 0 0 14px transparent, 0 0 46px 16px color-mix(in srgb, var(--ochre) 60%, transparent); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-a i, .v-b i, .v-c b, .v-e b, .v-e u, .v-d::after { animation: none; }
+}

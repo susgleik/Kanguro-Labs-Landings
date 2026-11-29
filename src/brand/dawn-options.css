@@ -1,0 +1,75 @@
+/* Comparador Features → Dawn (dev). Solo tokens. */
+.do { background: #1a1612; min-height: 100vh; padding: 40px 0 80px; }
+.do h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.do header p { opacity: 0.75; max-width: 62ch; }
+.do__h { margin: 48px 0 20px; font-size: 1.6rem; color: var(--ochre); }
+.do__grid { display: grid; gap: 36px; }
+@media (min-width: 1000px) { .do__grid { grid-template-columns: 1fr 1fr; } }
+.opt { margin: 0; }
+.opt figcaption { display: grid; gap: 4px; padding: 12px 4px 0; }
+.opt figcaption span { opacity: 0.75; font-size: 0.9rem; }
+.btn--ghost { background: transparent; color: var(--paper); border: 2px solid var(--paper); }
+
+/* ===== Uniones ===== */
+.jstage { --edge: color-mix(in srgb, var(--ochre) 20%, var(--paper)); position: relative; height: 440px; border-radius: 16px; overflow: hidden; isolation: isolate; background: var(--edge); }
+.jstage__paper { position: relative; z-index: 4; height: 42%; padding: 46px 24px 0; text-align: center; color: var(--ink); background: linear-gradient(to bottom, var(--paper), var(--edge)); }
+.jstage__paper h3 { font-size: 1.35rem; max-width: 24ch; margin-inline: auto; }
+.jstage__eyebrow { color: color-mix(in srgb, var(--outback) 68%, var(--ink)); margin: 0 0 6px; }
+.jphoto { position: absolute; z-index: 1; left: 0; right: 0; top: 42%; bottom: 0; background: url('/media/trazo/c13-amanecer.jpg') center 35% / cover; }
+
+/* J1 · fundido de luz */
+.j1__veil { position: absolute; z-index: 2; left: 0; right: 0; top: calc(42% - 2px); height: 150px; background: linear-gradient(to bottom, var(--edge) 0, color-mix(in srgb, var(--edge) 72%, transparent) 28%, color-mix(in srgb, var(--edge) 30%, transparent) 62%, transparent 100%); }
+.j1__bloom { position: absolute; z-index: 3; left: 50%; top: 42%; width: 70%; height: 120px; transform: translate(-50%, -30%); background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--ochre) 38%, transparent), transparent 70%); filter: blur(10px); animation: bloom 7s ease-in-out infinite; }
+@keyframes bloom { 50% { opacity: 0.55; } }
+
+/* J2 · se abre a pantalla completa (la foto es la tarjeta) */
+.j-j2 .jphoto { top: 36%; left: 12%; right: 12%; border-radius: 28px; box-shadow: 0 20px 60px rgb(0 0 0 / 0.35); animation: expand 7s ease-in-out infinite; }
+@keyframes expand { 0%, 15% { top: 40%; left: 14%; right: 14%; border-radius: 28px; } 55%, 100% { top: 36%; left: 0; right: 0; border-radius: 0; box-shadow: none; } }
+.j-j2 .jstage__paper { height: 46%; }
+
+/* J3 · corte diagonal */
+.j3__cut { position: absolute; z-index: 3; inset: 0; background: var(--edge); clip-path: polygon(0 0, 100% 0, 100% 40%, 0 52%); }
+.j3__cut::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, transparent, var(--ochre), transparent); clip-path: polygon(0 calc(52% - 2px), 100% calc(40% - 2px), 100% calc(40% + 2px), 0 calc(52% + 2px)); opacity: 0.9; }
+.j-j3 .jphoto { top: 30%; }
+.j-j3 .jstage__paper { background: none; z-index: 4; }
+
+/* J4 · enfoque */
+.j-j4 .jphoto { animation: focus 6s ease-in-out infinite; }
+@keyframes focus { 0%, 10% { filter: blur(14px) saturate(0.8); transform: scale(1.06); } 55%, 100% { filter: blur(0) saturate(1); transform: scale(1); } }
+.j4__veil { position: absolute; z-index: 2; left: 0; right: 0; top: calc(42% - 2px); height: 140px; background: linear-gradient(to bottom, var(--edge) 0, color-mix(in srgb, var(--edge) 55%, transparent) 40%, transparent 100%); }
+
+/* J5 · amanece dentro de la foto */
+.j-j5 .jphoto { animation: dawnup 7s ease-in-out infinite; }
+@keyframes dawnup { 0%, 10% { filter: brightness(0.45) saturate(0.55) hue-rotate(-18deg); } 60%, 100% { filter: none; } }
+.j5__veil { position: absolute; z-index: 2; left: 0; right: 0; top: calc(42% - 2px); height: 140px; background: linear-gradient(to bottom, var(--edge) 0, color-mix(in srgb, var(--edge) 60%, transparent) 40%, transparent 100%); }
+
+/* ===== Composiciones de Dawn ===== */
+.cstage { position: relative; height: 460px; border-radius: 16px; overflow: hidden; background-size: cover; background-position: center 40%; color: var(--paper); isolation: isolate; }
+.c__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 21 48 / 0.88), transparent 62%); z-index: 1; }
+.c__shade--center { background: radial-gradient(ellipse at 50% 55%, rgb(11 21 48 / 0.6), rgb(11 21 48 / 0.15) 75%); }
+.c__text { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 28px; }
+.c__text h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 6px; }
+.c__text p { opacity: 0.9; margin: 0 0 14px; }
+.c__text--center { inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+.c__text--center h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.c__text--center .btn { margin-top: 6px; }
+
+/* D1 · notificación que llega a cero */
+.eta { position: absolute; z-index: 3; top: 24px; right: 24px; display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 18px; background: rgb(251 246 238 / 0.92); color: var(--ink); box-shadow: 0 12px 40px rgb(0 0 0 / 0.35); transition: background 0.4s, color 0.4s, transform 0.5s var(--ease-jump); }
+.eta__dot { width: 12px; height: 12px; border-radius: 50%; background: var(--trazo-amber); box-shadow: 0 0 0 0 color-mix(in srgb, var(--trazo-amber) 60%, transparent); animation: etaping 1.5s ease-out infinite; }
+@keyframes etaping { to { box-shadow: 0 0 0 12px transparent; } }
+.eta__label { margin: 0; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--trazo-teal); }
+.eta__big { margin: 0; font-family: var(--font-brand); font-weight: 800; font-size: 1.8rem; line-height: 1; }
+.eta--now { background: var(--trazo-teal); color: #fff; transform: scale(1.06); }
+.eta--now .eta__label { color: #d9fff9; }
+.eta--now .eta__dot { background: #fff; }
+
+/* D3 · tarjeta de cristal */
+.c__glass { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 24px; padding: 24px 26px; border-radius: 22px; background: rgb(11 21 48 / 0.38); border: 1px solid rgb(255 255 255 / 0.28); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); }
+.c__glass h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 6px; }
+.c__glass p { opacity: 0.92; margin: 0 0 16px; }
+.c__row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .j1__bloom, .j-j2 .jphoto, .j-j4 .jphoto, .j-j5 .jphoto, .eta__dot { animation: none; }
+}
