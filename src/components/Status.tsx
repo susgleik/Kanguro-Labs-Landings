@@ -1,6 +1,7 @@
 import { useId, useState, type KeyboardEvent } from 'react'
 import { SHOW_KANGURO } from '../config'
 import { NetworkWidget } from './status/NetworkWidget'
+import { useInView } from '../hooks/useInView'
 import '../styles/status.css'
 
 /** Sección "La propuesta": encabezado corto + pestañas (Go-to-market, Piloto, Qué construimos). Pensada para inversionistas. */
@@ -33,6 +34,7 @@ export function Status() {
   const uid = useId()
   const [tab, setTab] = useState<TabId>('gtm')
   const [phase, setPhase] = useState(0)
+  const [ref, inView] = useInView<HTMLElement>(0.12) // la sección entra con animación al llegar a ella
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     const i = TABS.findIndex((t) => t.id === tab)
@@ -41,15 +43,20 @@ export function Status() {
   }
 
   return (
-    <section id="propuesta" className="section status" aria-labelledby="status-title">
+    <section
+      id="propuesta"
+      ref={ref}
+      className={`section status ${inView ? 'status--in' : ''}`}
+      aria-labelledby="status-title"
+    >
       <div className="container container--wide">
-        <p className="eyebrow">Propuesta y MVP en definición</p>
-        <h2 id="status-title">La propuesta</h2>
-        <p className="status__lead">
+        <p className="eyebrow rv" style={{ ['--r' as string]: 0 }}>Propuesta y MVP en definición</p>
+        <h2 id="status-title" className="rv" style={{ ['--r' as string]: 1 }}>La propuesta</h2>
+        <p className="status__lead rv" style={{ ['--r' as string]: 2 }}>
           TRAZO todavía no está en producción: es una propuesta con un MVP y un piloto con grupo de control para validarla.
         </p>
 
-        <div className="tabs" role="tablist" aria-label="La propuesta">
+        <div className="tabs rv" style={{ ['--r' as string]: 3 }} role="tablist" aria-label="La propuesta">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -67,6 +74,7 @@ export function Status() {
           ))}
         </div>
 
+        <div className="rv" style={{ ['--r' as string]: 4 }}>
         <div className="panel" role="tabpanel" id={`${uid}-panel-${tab}`} aria-labelledby={`${uid}-tab-${tab}`} key={tab}>
           {tab === 'gtm' && (
             <div className="gtm">
@@ -75,7 +83,7 @@ export function Status() {
                   ¿Cómo llegamos a los primeros usuarios? Son <strong>hipótesis del equipo</strong> que el piloto pone a prueba.
                 </p>
 
-                <h4>Primer grupo: jóvenes de 16 a 24 años</h4>
+                <h4>Primer grupo: jóvenes de 18 a 24 años</h4>
                 <ul className="ticks">
                   <li>Usan el transporte público como medio principal.</li>
                   <li>Están siempre conectados y habituados a lo digital.</li>
@@ -141,6 +149,7 @@ export function Status() {
               </ol>
             </>
           )}
+        </div>
         </div>
 
         {SHOW_KANGURO && (

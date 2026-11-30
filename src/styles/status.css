@@ -1,6 +1,11 @@
 /* Sección "La propuesta": encabezado corto + pestañas (Go-to-market, Piloto, Qué construimos). Solo tokens. */
 .section.status { background: var(--night); }
-.status__lead { max-width: 62ch; opacity: 0.9; margin: 0 0 28px; }
+.status__lead { max-width: 62ch; margin: 0 0 28px; }
+
+/* Entrada escalonada al llegar a la sección (se activa con .status--in, no al cargar la página) */
+.status .rv { opacity: 0; transform: translateY(34px); transition: opacity 0.7s ease, transform 0.85s var(--ease-jump); transition-delay: calc(var(--r) * 110ms); }
+.status--in .rv { opacity: 1; transform: none; }
+.status--in .status__lead { opacity: 0.9; }
 
 /* ===== Pestañas ===== */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 999px; background: rgb(255 255 255 / 0.07); width: fit-content; max-width: 100%; }
@@ -59,6 +64,7 @@
 .net__meter span { display: block; height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--trazo-amber), var(--trazo-teal)); transition: width 0.5s var(--ease-jump); }
 
 @media (prefers-reduced-motion: reduce) {
+  .status .rv { opacity: 1; transform: none; transition: none; }
   .deliv li, .panel, .pilot__detail, .net__dots i { animation: none; }
   .net__cluster { animation: none; left: 35%; }
   .pilot__rail span, .pilot__dot, .net__bus, .net__meter span, .tabs button { transition: none; }
