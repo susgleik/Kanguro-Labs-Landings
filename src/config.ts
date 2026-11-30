@@ -8,6 +8,9 @@
  * SHOW_CONTACT: la sección de Contacto está oculta hasta definir el canal (correo, WhatsApp, formulario
  * o agenda). Mientras sea `false`, el botón del hero lleva a "Cómo funciona" en vez de a Contacto.
  *
+
+ * Excepción: el pie de página SIEMPRE dice "Creado por Kanguro Labs" (decisión explícita del usuario).
+ *
  * Nota: index.html es estático y no lee estos flags; sus textos (description, og:title) se cambiaron a mano.
  * Al reactivar Kanguro, restaurar allí "un producto de Kanguro Labs" (ver CLAUDE.md).
  */

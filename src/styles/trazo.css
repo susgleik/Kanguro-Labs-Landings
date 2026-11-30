@@ -170,19 +170,6 @@ main { overflow-x: clip; }
 .dawn-eta--now .dawn-eta__label { color: #d9fff9; }
 .dawn-eta--now .dawn-eta__dot { background: #fff; animation: none; }
 
-/* ===== Pie de página ===== */
-/* `.footer .x` (2 clases) para ganarle a `.container { padding: 0 var(--gutter) }` de global.css */
-.footer .footer__grid { display: grid; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid color-mix(in srgb, var(--paper) 14%, transparent); }
-.footer .footer__bottom { padding-top: 20px; }
-@media (min-width: 800px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1.4fr; gap: 48px; } }
-.footer h4 { margin: 0 0 12px; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--trazo-amber); }
-.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.footer a { text-decoration: none; opacity: 0.85; }
-.footer a:hover { opacity: 1; text-decoration: underline; }
-.footer__grid p { margin: 12px 0 0; opacity: 0.8; max-width: 44ch; }
-.footer__grid h4 + p { margin-top: 0; }
-.footer__bottom { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; font-size: 0.8rem; opacity: 0.8; }
-.footer__bottom p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__scroll { animation: none; }

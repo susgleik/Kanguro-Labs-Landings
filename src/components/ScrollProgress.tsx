@@ -1,19 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { SHOW_CONTACT } from '../config'
+import { SECTION_STOPS } from '../sections'
 
 /**
  * Progreso de lectura: una barra fina arriba + una "línea de ruta" fija al costado (solo escritorio)
  * con una parada por sección. La línea se llena con el scroll y la parada activa se resalta; cada parada
  * es un enlace a su sección. Así se siente que vamos avanzando por el recorrido.
  */
-const STOPS = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'problema', label: 'El problema' },
-  { id: 'aportes', label: 'Tres aportes' },
-  { id: 'solucion', label: 'La solución' },
-  { id: 'propuesta', label: 'La propuesta' },
-  ...(SHOW_CONTACT ? [{ id: 'contacto', label: 'Contacto' }] : []),
-]
+const STOPS = SECTION_STOPS
 
 export function ScrollProgress() {
   const [overall, setOverall] = useState(0) // 0..1 de toda la página (barra superior)

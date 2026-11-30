@@ -1,0 +1,66 @@
+/* Pie de página: el recorrido termina aquí. Solo tokens. `footer.footer` (elemento + clase) gana a `.footer` de global.css. */
+footer.footer {
+  position: relative; isolation: isolate; overflow: hidden; opacity: 1; font-size: 0.95rem;
+  padding: clamp(56px, 8vw, 96px) 0 0;
+  background: linear-gradient(to bottom, var(--night) 0%, #070d20 100%);
+}
+.footer__glow { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 420px; pointer-events: none; background: radial-gradient(60% 100% at 50% 0%, color-mix(in srgb, var(--trazo-amber) 16%, transparent), transparent 70%); opacity: 0; transition: opacity 1.4s ease; }
+.footer--in .footer__glow { opacity: 1; }
+/* Línea superior que se dibuja al llegar */
+footer.footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--trazo-teal), var(--trazo-amber), transparent); transform: scaleX(0); transform-origin: center; transition: transform 1.3s ease; }
+footer.footer.footer--in::before { transform: scaleX(1); }
+
+/* ===== Mapa de ruta ===== */
+.footer .footer__map { text-align: center; padding-bottom: clamp(40px, 6vw, 64px); }
+.footer__title { font-size: clamp(1.9rem, 4.6vw, 3.1rem); max-width: 18ch; margin: 0 auto clamp(28px, 5vw, 44px); }
+.routemap { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: flex; justify-content: space-between; }
+.routemap::before { content: ''; position: absolute; top: 11px; left: 8%; right: 8%; height: 3px; border-radius: 3px; background: var(--trazo-teal); transform: scaleX(0); transform-origin: left; transition: transform 1.3s ease 0.2s; }
+.footer--in .routemap::before { transform: scaleX(1); }
+.routemap li { flex: 1; }
+.routemap a { display: grid; justify-items: center; gap: 12px; text-decoration: none; opacity: 1; }
+.routemap a:hover { text-decoration: none; }
+.routemap__dot { position: relative; z-index: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--trazo-navy); border: 4px solid var(--trazo-amber); transform: scale(0); transition: transform 0.55s var(--ease-jump), background 0.25s; transition-delay: calc(0.45s + var(--i) * 0.14s), 0s; }
+.footer--in .routemap__dot { transform: scale(1); }
+.routemap a:hover .routemap__dot, .routemap a:focus-visible .routemap__dot { background: var(--trazo-amber); transform: scale(1.3); transition-delay: 0s; }
+.routemap__label { font-weight: 600; font-size: 0.92rem; opacity: 0; transform: translateY(8px); transition: opacity 0.5s, transform 0.6s var(--ease-jump); transition-delay: calc(0.7s + var(--i) * 0.14s); }
+.footer--in .routemap__label { opacity: 0.92; transform: none; }
+.routemap a:hover .routemap__label { color: var(--trazo-amber); opacity: 1; }
+@media (max-width: 719px) {
+  .routemap { flex-direction: column; align-items: flex-start; gap: 20px; padding-left: 10px; max-width: 360px; }
+  .routemap::before { top: 12px; bottom: 12px; left: 22px; right: auto; width: 3px; height: auto; transform: scaleY(0); transform-origin: top; }
+  .footer--in .routemap::before { transform: scaleY(1); }
+  .routemap li { flex: none; }
+  .routemap a { display: flex; align-items: center; gap: 18px; justify-items: start; }
+  .routemap__label { text-align: left; }
+}
+
+/* ===== Marca y estado ===== */
+.footer .footer__grid { display: grid; gap: 28px; padding-top: 36px; padding-bottom: 36px; border-top: 1px solid rgb(255 255 255 / 0.1); }
+@media (min-width: 800px) { .footer .footer__grid { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
+.footer h3 { margin: 0 0 10px; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--trazo-amber); }
+.footer__grid p { margin: 12px 0 0; opacity: 0.8; max-width: 46ch; }
+.footer__status h3 + p { margin-top: 0; }
+
+/* ===== Barra inferior ===== */
+.footer .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 20px; padding-bottom: 26px; border-top: 1px solid rgb(255 255 255 / 0.1); }
+.footer__legal { margin: 0; font-size: 0.82rem; opacity: 0.7; }
+.footer__badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.footer__badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-size: 0.78rem; background: rgb(255 255 255 / 0.06); border: 1px solid rgb(255 255 255 / 0.14); transition: background 0.25s, transform 0.3s var(--ease-jump); }
+.footer__badge:hover { background: rgb(255 255 255 / 0.1); transform: translateY(-2px); }
+.footer__badge svg { flex: none; width: 15px; height: 15px; color: var(--trazo-amber); }
+.footer a.footer__top { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; opacity: 1; border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); transition: border-color 0.25s, background 0.25s; }
+.footer a.footer__top:hover { text-decoration: none; border-color: var(--trazo-amber); background: color-mix(in srgb, var(--trazo-amber) 12%, transparent); }
+.footer__top i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--trazo-amber); color: var(--trazo-navy); transition: transform 0.4s var(--ease-jump); }
+.footer__top:hover i { transform: translateY(-3px); }
+
+/* ===== Marca grande de fondo (solo contorno) ===== */
+.footer__mark { text-align: center; user-select: none; pointer-events: none; font-family: var(--font-display); font-weight: 800; line-height: 0.78; letter-spacing: 0.05em; font-size: clamp(5.5rem, 24vw, 19rem); color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--paper) 16%, transparent); margin-bottom: -0.07em; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__glow, footer.footer::before, .routemap::before, .routemap__dot, .routemap__label, .footer__badge, .footer__top i { transition: none; }
+  footer.footer::before, .routemap::before { transform: none; }
+  .footer__glow { opacity: 1; }
+  .routemap__dot { transform: scale(1); }
+  .routemap__label { opacity: 0.92; transform: none; }
+}
+.footer__maker strong { color: var(--trazo-amber); }
