@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { FragmentedWidget, BalanceWidget, QueueWidget } from './problem/Widgets'
 import { ExpandModal } from './ExpandModal'
@@ -15,7 +16,7 @@ type Scene = {
 
 const scenes: Scene[] = [
   {
-    img: '/media/trazo/c4-duda.jpg',
+    img: asset('media/trazo/c4-duda.jpg'),
     alt: 'Mujer mirando su teléfono en una parada, con gesto de duda',
     title: 'Esperar sin saber',
     text: 'Nadie te dice cuándo llega el bus.',
@@ -24,7 +25,7 @@ const scenes: Scene[] = [
     Widget: FragmentedWidget,
   },
   {
-    img: '/media/trazo/c7-torniquete.jpg',
+    img: asset('media/trazo/c7-torniquete.jpg'),
     alt: 'Mujer acercando su tarjeta a un torniquete que muestra luz roja',
     title: 'Saldo insuficiente, justo en el torniquete',
     text: 'Nadie te avisó antes del torniquete.',
@@ -33,7 +34,7 @@ const scenes: Scene[] = [
     Widget: BalanceWidget,
   },
   {
-    img: '/media/trazo/c8-fila.jpg',
+    img: asset('media/trazo/c8-fila.jpg'),
     alt: 'Mujer contando monedas frente a una máquina de recarga, con una fila detrás',
     title: 'Recargar es efectivo y fila',
     text: 'La recarga depende de máquinas y de la fila.',

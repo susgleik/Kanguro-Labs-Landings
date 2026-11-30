@@ -1,6 +1,7 @@
+import { asset } from '../asset'
 import { useEffect, useState, type ReactNode } from 'react'
 
-const PHOTO = '/media/trazo/c13-amanecer.jpg'
+const PHOTO = asset('media/trazo/c13-amanecer.jpg')
 
 /** Comparador de opciones: unión Features → Dawn (J1–J5) y composición de Dawn (D1–D3). Solo desarrollo. */
 function Junction({ id, title, text, children }: { id: string; title: string; text: string; children: ReactNode }) {

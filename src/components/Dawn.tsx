@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -71,8 +72,8 @@ export function Dawn() {
       <BgVideo
         className="dawn__video"
         loop={false}
-        src="/media/trazo/c13-amanecer.mp4"
-        poster="/media/trazo/c13-amanecer.jpg"
+        src={asset('media/trazo/c13-amanecer.mp4')}
+        poster={asset('media/trazo/c13-amanecer.jpg')}
         label="Al amanecer, el bus llega a la parada justo cuando ella sale"
       />
       <div className="dawn__shade" />

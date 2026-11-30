@@ -1,3 +1,4 @@
+import { asset } from '../asset'
 import { BgVideo } from './BgVideo'
 import { SHOW_CONTACT, SHOW_KANGURO } from '../config'
 
@@ -6,8 +7,8 @@ export function Hero() {
     <section className="hero hero--video" aria-labelledby="hero-title">
       <BgVideo
         className="hero__video"
-        src="/media/trazo/c3-parada.mp4"
-        poster="/media/trazo/c3-parada.jpg"
+        src={asset('media/trazo/c3-parada.mp4')}
+        poster={asset('media/trazo/c3-parada.jpg')}
         label="Una mujer espera en una parada de bus al amanecer, sin saber cuándo llegará"
       />
       <div className="hero__shade" />
