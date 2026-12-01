@@ -207,4 +207,6 @@ Abiertos (no inventar; dejar `TODO` visible en la página hasta que se definan):
 - **Formato de commits:** los mensajes van **en inglés**. Los paquetes de commits se entregan como **comandos válidos de PowerShell** (`git add ...` + `git commit -m "type: message"`), uno por paquete y en orden de dependencia; si un archivo mezcla cambios, indicar `git add -p`.
 - **Animaciones por llegada:** para que una sección anime cuando el usuario llega a ella (no al cargar la página) usar el hook `useInView` (`src/hooks/useInView.ts`) y activar las transiciones con una clase tipo `--in`; así se mantiene la sensación de avanzar por la página.
 - **Progreso de lectura:** `ScrollProgress` (barra superior + línea de ruta fija a la derecha en pantallas ≥ 1180 px con una parada por sección: Inicio, El problema, Tres aportes, La solución, La propuesta; cada parada enlaza a su sección y la línea se llena con el scroll). Si se agrega una sección nueva a la navegación, añadirla a `STOPS` en `src/components/ScrollProgress.tsx` y darle `id`.
+- Pendientes detallados en [TODO.md](TODO.md); guía de arranque local en [docs/setup-local.md](docs/setup-local.md).
+- **Demo en vivo:** `DEMO_URL` en `src/config.ts` (https://trazo-web.web.app/#/mapa); botón "Ver demo en vivo" en el hero y enlace en el pie.
 - Actualizar este archivo cuando se cierren pendientes.
