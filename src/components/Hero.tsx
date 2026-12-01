@@ -1,6 +1,6 @@
 import { asset } from '../asset'
 import { BgVideo } from './BgVideo'
-import { SHOW_CONTACT, SHOW_KANGURO } from '../config'
+import { DEMO_URL, SHOW_CONTACT, SHOW_KANGURO } from '../config'
 
 export function Hero() {
   return (
@@ -20,15 +20,22 @@ export function Hero() {
           ya opera.
         </p>
         {/* TODO: canal definitivo del CTA (correo, WhatsApp, formulario o agenda). Mientras Contacto esté oculto, el botón lleva a "Cómo funciona". */}
-        {SHOW_CONTACT ? (
-          <a className="btn" href="#contacto">
-            Hablemos
+        <div className="hero__actions">
+          <a className="btn btn--demo" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+            <span className="live-dot" aria-hidden="true" />
+            Probar la demo en vivo <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
           </a>
-        ) : (
-          <a className="btn" href="#aportes">
-            Cómo funciona
-          </a>
-        )}
+          {SHOW_CONTACT ? (
+            <a className="btn btn--ghost" href="#contacto">
+              Hablemos
+            </a>
+          ) : (
+            <a className="btn btn--ghost" href="#aportes">
+              Cómo funciona
+            </a>
+          )}
+        </div>
         <p className="hero__note">Escenas ilustrativas generadas con IA.</p>
       </div>
       <a className="hero__scroll" href="#problema" aria-label="Seguir bajando">

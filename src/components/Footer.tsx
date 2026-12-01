@@ -1,4 +1,4 @@
-import { SHOW_KANGURO } from '../config'
+import { DEMO_URL, SHOW_KANGURO } from '../config'
 import { SECTION_STOPS } from '../sections'
 import { useInView } from '../hooks/useInView'
 import { TrazoMark } from './TrazoMark'
@@ -43,6 +43,11 @@ export function Footer() {
           <p>
             Propuesta y MVP en definición. TRAZO no reemplaza al Metro, a MiBus ni al recaudo de SONDA, y no es un
             producto de esas entidades.
+          </p>
+          <p>
+            <a className="footer__demo" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+              Probar la demo en vivo ↗
+            </a>
           </p>
         </div>
       </div>

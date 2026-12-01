@@ -16,3 +16,6 @@
  */
 export const SHOW_KANGURO = false
 export const SHOW_CONTACT = false
+
+/** Demo en vivo de la app TRAZO (prototipo, mapa). Se abre en pestaña nueva. */
+export const DEMO_URL = 'https://trazo-web.web.app/#/mapa'

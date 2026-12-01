@@ -10,6 +10,7 @@ import { Contact } from '../components/Contact'
 import { Footer } from '../components/Footer'
 import { useDawn } from '../hooks/useDawn'
 import { SHOW_CONTACT } from '../config'
+import { DemoPill } from '../components/DemoPill'
 import { ScrollProgress } from '../components/ScrollProgress'
 import '../styles/progress.css'
 import '../brand/brand.css'
@@ -21,6 +22,7 @@ export function Landing() {
   return (
     <main id="inicio">
       <ScrollProgress />
+      <DemoPill />
       <Hero />
       {/* Noche -> amanecer mientras se recorre Problema + Reveal */}
       <div className="sky" ref={skyRef}>

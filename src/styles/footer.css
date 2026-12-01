@@ -64,3 +64,4 @@ footer.footer.footer--in::before { transform: scaleX(1); }
   .routemap__label { opacity: 0.92; transform: none; }
 }
 .footer__maker strong { color: var(--trazo-amber); }
+.footer__demo { color: var(--dawn); font-weight: 600; }

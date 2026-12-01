@@ -182,3 +182,18 @@ main { overflow-x: clip; }
   .sundivider__light { display: none; }
   .phone--live .phone__route--alt, .phone--live .phone__x, .phone--live .phone__big--warn, .phone--live .phone__btn { animation: none; }
 }
+
+/* ===== Botón secundario (demo en vivo) ===== */
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn--ghost { background: transparent; color: var(--paper); border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent); }
+.btn--ghost:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); box-shadow: none; }
+
+/* ===== Demo en vivo: CTA principal + píldora fija ===== */
+.btn--demo { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; font-size: 1.05rem; box-shadow: 0 0 0 0 color-mix(in srgb, var(--dawn) 55%, transparent); animation: demo-glow 2.4s ease-out infinite; }
+@keyframes demo-glow { 70% { box-shadow: 0 0 0 16px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--trazo-teal); box-shadow: 0 0 0 0 var(--trazo-teal); animation: live-ping 1.6s ease-out infinite; flex: none; }
+@keyframes live-ping { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.demo-pill { position: fixed; z-index: 50; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--trazo-navy); color: var(--paper); border: 1px solid color-mix(in srgb, var(--dawn) 70%, transparent); font-weight: 600; font-size: 0.9rem; text-decoration: none; box-shadow: 0 8px 28px rgb(0 0 0 / 0.35); transition: transform 0.2s ease, background 0.2s ease; }
+.demo-pill:hover { transform: translateY(-2px); background: var(--dawn); color: var(--night); }
+.demo-pill:focus-visible, .btn--demo:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .btn--demo, .live-dot { animation: none; } }
